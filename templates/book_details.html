@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ book.title }}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-primary">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="/dashboard">
+
+            📚 Book Rating System
+
+        </a>
+
+        <a href="/dashboard"
+           class="btn btn-light">
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h2>{{ book.title }}</h2>
+
+<hr>
+
+<p>
+
+<b>Author :</b>
+
+{{ book.author }}
+
+</p>
+
+<p>
+
+<b>Genre :</b>
+
+{{ book.genre }}
+
+</p>
+
+<p>
+
+<b>Publication Year :</b>
+
+{{ book.year }}
+
+</p>
+
+<p>
+
+<b>Description :</b>
+
+{{ book.description }}
+
+</p>
+
+<a href="/review/{{book.id}}"
+class="btn btn-success">
+
+⭐ Add Review
+
+</a>
+
+</div>
+
+</div>
+
+<br>
+
+<h3>User Reviews</h3>
+
+{% if reviews %}
+
+{% for review in reviews %}
+
+<div class="card mb-3">
+
+<div class="card-body">
+
+<h5>
+
+{{ review.name }}
+
+</h5>
+
+<p>
+
+⭐ Rating :
+
+<b>{{ review.rating }}/5</b>
+
+</p>
+
+<p>
+
+{{ review.review }}
+
+</p>
+
+<small class="text-muted">
+
+{{ review.review_date }}
+
+</small>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="alert alert-warning">
+
+No Reviews Available.
+
+Be the first to review this book.
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
